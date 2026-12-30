@@ -23,8 +23,8 @@ python3 src/collide.py
 ```
 
 The program is interactive and reads exactly 15 lines: 10 keywords, then one
-idea for each of the 5 resulting pairs. It exits with an `EOFError` traceback if
-fewer are supplied.
+idea for each of the 5 resulting pairs. If input ends early, the program reports the expected counts and exits
+with a nonzero status without saving a partial session.
 
 Running from the repository root matters — the output directory is resolved
 relative to the current working directory, so starting the program from `src/`

@@ -55,6 +55,19 @@ class TestEntryPoint(unittest.TestCase):
             lines = f.readlines()
         self.assertEqual(len(lines), 5)
 
+    def testShortInputDoesNotSaveOrReportSuccess(self):
+        import collide
+
+        for supplied in (0, 9, 10, 14):
+            with self.subTest(supplied=supplied):
+                answers = ["word"] * supplied + [EOFError()]
+                with mock.patch("builtins.input", side_effect=answers):
+                    with mock.patch("collide.startUsageReporting") as start:
+                        with self.assertRaisesRegex(SystemExit, "10 keywords and 5 ideas"):
+                            collide.main(reportUsage=True)
+                start.return_value.report.assert_not_called()
+                self.assertFalse(os.path.exists("ideas"))
+
     def testDirectMainCallDoesNotStartUsageReporting(self):
         with mock.patch("builtins.input", lambda prompt="": "keyword"):
             with contextlib.redirect_stdout(io.StringIO()):
